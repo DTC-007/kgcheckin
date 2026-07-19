@@ -2,7 +2,8 @@ name: 签到
 on:
   workflow_dispatch:
   schedule:
-    - cron: '10 17 * * *'
+    - cron: '5 8 * * *'
+      timezone: 'Asia/Shanghai'
 permissions:
   contents: read
 jobs:
@@ -39,6 +40,12 @@ jobs:
       - name: 安装依赖
         run: npm run install
         if: ${{ steps.cache-npm.outputs.cache-hit != 'true' }}
+      - name: 随机等待 0-30 分钟
+        shell: bash
+        run: |
+          delay=$((RANDOM % 1801))
+          echo "等待 ${delay} 秒后签到"
+          sleep "$delay"  
       - name: 执行签到
         run: npm run main
         env:
