@@ -38,13 +38,14 @@ function maskDisplayName(value) {
   if (chars.length === 0) {
     return "";
   }
-  if (chars.length === 1) {
-    return `${chars[0]}********`;
-  }
-  if (chars.length === 2) {
-    return `${chars[0]}********${chars[1]}`;
-  }
-  return `${chars.slice(0, 2).join("")}********${chars[chars.length - 1]}`;
+  // if (chars.length === 1) {
+  //   return `${chars[0]}********`;
+  // }
+  // if (chars.length === 2) {
+  //   return `${chars[0]}********${chars[1]}`;
+  // }
+  // return `${chars.slice(0, 2).join("")}********${chars[chars.length - 1]}`;
+  return `********${chars[chars.length - 1]}`;
 }
 
 function maskIdentifier(value) {
